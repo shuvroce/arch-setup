@@ -170,31 +170,5 @@ fi
 
 # lightdm
 echo "${GREEN}--- Installing Display Manager (Greeter) ---${NC}"
-sudo systemctl enable lightdm.service
+sudo systemctl enable sddm.service
 
-sudo mkdir -p /usr/share/pixmaps/lightdm
-if [ -d "./lightdm" ]; then
-    sudo cp -rv ./lightdm/* /usr/share/pixmaps/lightdm/
-    sudo chmod 755 /usr/share/pixmaps/lightdm
-    sudo find /usr/share/pixmaps/lightdm -maxdepth 1 -type f -exec chmod 644 {} +
-fi
-
-# Overwrite (don't append) to ensure clean config
-cat <<EOF | sudo tee /etc/lightdm/lightdm.conf
-[LightDM]
-run-directory=/run/lightdm
-
-[Seat:*]
-greeter-session=lightdm-slick-greeter
-session-wrapper=/etc/lightdm/Xsession
-user-session=niri
-EOF
-
-# Slick Greeter
-cat <<EOF | sudo tee /etc/lightdm/slick-greeter.conf
-[Greeter]
-background=/usr/share/pixmaps/lightdm/bg.jpg
-theme-name=adw-gtk3-dark
-icon-theme-name=Numix-Circle
-font-name=Inter 10
-EOF

@@ -27,15 +27,15 @@ echo "${GREEN}--- Installing Pacman Packages ---${NC}"
 PKGS=(
     # System Core & Drivers
     base-devel xwayland-satellite xdg-desktop-portal-gtk xdg-desktop-portal-gnome
-    xdg-utils polkit-gnome udiskie expac ntfs-3g os-prober flatpak gnome-keyring
+    xdg-utils polkit-gnome udiskie expac ntfs-3g os-prober flatpak gnome-keyring plymouth
 
     # Niri Environment
     niri waybar fuzzel mako libcanberra sound-theme-freedesktop
     alacritty wl-clipboard cliphist playerctl swaybg swaylock btop fcitx5
 
     # Tools & Shell
-    curl wget git fish fastfetch gedit nano micro flatseal
-    pacman-contrib timeshift reflector nethogs tuxmanager
+    curl wget git fish fastfetch gedit nano micro
+    pacman-contrib timeshift reflector nethogs
 
     # Networking & Audio
     iwd openssh wireguard-tools wireplumber pipewire-pulse pipewire-alsa
@@ -44,7 +44,7 @@ PKGS=(
     thunar gvfs gvfs-mtp tumbler ffmpegthumbnailer
 
     # Media & Graphics
-    vlc vlc-plugins-all ristretto evince gnome-disk-utility
+    vlc vlc-plugins-all nsxiv
     yt-dlp ffmpeg nwg-look
     ifuse usbmuxd libplist libimobiledevice rclone fuse3 libnotify jq
 
@@ -65,10 +65,10 @@ PKGS=(
     python-pip nodejs opencode
 
     # Greeter
-    lightdm lightdm-slick-greeter
+    sddm
 
     # Extra
-    # obs-studio qbittorrent
+    obs-studio
 )
 
 failed=()
@@ -100,8 +100,8 @@ fi
 # Install AUR Packages
 echo "${GREEN}--- Installing AUR Packages ---${NC}"
 AUR_PKGS=(
-    paru zenity-gtk3 wlogout visual-studio-code-bin google-chrome numix-circle-icon-theme-git ttf-freebanglafont
-    artcraft-launcher luminance xapp-appimage-thumbnailer
+    paru openxplorer zenity-gtk3 wlogout visual-studio-code-bin google-chrome numix-circle-icon-theme-git ttf-freebanglafont
+    artcraft-launcher-bin luminance xapp-appimage-thumbnailer
 )
 if ! yay -S --noconfirm --needed "${AUR_PKGS[@]}"; then
     echo "${YELLOW}Warning: some AUR packages failed to install.${NC}" >&2

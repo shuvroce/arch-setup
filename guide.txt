@@ -17,6 +17,31 @@ grub:
         GRUB_THEME=/boot/grub/themes/<theme-folder>/theme.txt
     sudo grub-mkconfig -o /boot/grub/grub.cfg
 
+    # using grub customizer app
+    paru -S grub-customizer
+
+Loading splash:
+    nano /etc/default/grub
+        GRUB_CMDLINE_LINUX_DEFAULT="quiet splash loglevel=3 rd.udev.log_level=3 vt.global_cursor_default=0 systemd.show_status=auto nowatchdog"
+    sudo grub-mkconfig -o /boot/grub/grub.cfg
+
+    nano /etc/mkinitcpio.conf
+        add plymouth to the HOOKS
+
+    nao /etc/plymouth/plymouthd.conf
+        [Daemon]
+        Theme=bgrt
+        ShowDelay=0
+        DeviceTimeout=8
+    sudo mkinitcpio -P
+
+
+    # theme
+    plymouth-set-default-theme -l
+    sudo plymouth-set-default-theme -R <theme_name>
+
+
+
 lightdm:
     sudo mkdir -p /usr/share/pixmaps/lightdm
 
@@ -56,6 +81,8 @@ sudo mv /usr/lib/thunarx-3/thunar-wallpaper-plugin.so /usr/lib/thunarx-3/thunar-
 ### Appimages list:
 AppManager (https://github.com/kem-a/AppManager)
 Mister Download Manager (https://github.com/anefzaoui/misterdownloadmanager)
+DownloadCraft ()
+GazBoard ()
 Concat (https://github.com/jub0t/concat)
 IngeTrazo (Sketchup) (https://github.com/ingelibre/ingetrazo)
 OpenCADStudio (https://github.com/HakanSeven12/OpenCADStudio)
