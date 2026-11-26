@@ -98,20 +98,20 @@ tooltip label {
 }
 
 #custom-gdrive.synced {
-    color: #a6e3a1; /* Green: Mounted & Synced */
+    color: #26811d; /* Green: Mounted & Synced */
 }
 
 #custom-gdrive.syncing {
-    color: #89b4fa; /* Blue: Actively uploading/downloading */
+    color: #307ffd; /* Blue: Actively uploading/downloading */
 }
 
 #custom-gdrive.offline {
-    color: #f9e2af; /* Yellow: No internet, using local offline cache */
+    color: #d1a23d; /* Yellow: No internet, using local offline cache */
 }
 
 #custom-gdrive.unmounted,
 #custom-gdrive.error {
-    color: #f38ba8; /* Red: Unmounted or error */
+    color: #fd243d; /* Red: Unmounted or error */
 }
 
 #custom-power {

@@ -39,7 +39,7 @@ gestures {
 
 animations {
     // off
-    slowdown 0.8
+    slowdown 0.75
 }
 
 
@@ -172,6 +172,7 @@ window-rule {
     match app-id="xdg-desktop-portal-gtk"
     match app-id="megasync"
     match app-id="Insync"
+    match app-id="Nsxiv"
     // match app-id="com.github.AppManager"
 
     open-floating true
