@@ -92,12 +92,12 @@ EOF
 
 # Fish Config // reload waybar
 FISH_CONFIG="$HOME/.config/fish/config.fish"
-if [ -f "$FISH_CONFIG" ] && ! grep -q '^# arch-config managed$' "$FISH_CONFIG"; then
+if [ -f "$FISH_CONFIG" ] && ! grep -qE '^# (arch-config|arch-setup) managed$' "$FISH_CONFIG"; then
     cp -v "$FISH_CONFIG" "$FISH_CONFIG.bak.$(date +%Y%m%d%H%M%S)"
 fi
 
 cat <<'EOF' > "$FISH_CONFIG"
-# arch-config managed
+# arch-setup managed
 # Export Flatpak paths
 if not set -q XDG_DATA_DIRS
     set -gx XDG_DATA_DIRS /usr/local/share:/usr/share
@@ -119,14 +119,14 @@ BASHRC="$HOME/.bashrc"
 if ! grep -q 'flatpak/exports/share' "$BASHRC" 2>/dev/null; then
     cat <<'EOF' >> "$BASHRC"
 
-# arch-config: Flatpak paths
+# arch-setup: Flatpak paths
 export XDG_DATA_DIRS=${XDG_DATA_DIRS:-/usr/local/share:/usr/share}:$HOME/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share
 EOF
 fi
 if ! grep -qF '$HOME/.local/bin' "$BASHRC" 2>/dev/null; then
     cat <<'EOF' >> "$BASHRC"
 
-# arch-config: local bin
+# arch-setup: local bin
 export PATH=$PATH:$HOME/.local/bin
 EOF
 fi
