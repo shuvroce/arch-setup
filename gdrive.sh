@@ -64,16 +64,24 @@ Description=Rclone Google Drive Mount
 
 [Service]
 Type=notify
+# Do not add --no-modtime here: it reports the mount time as every file's
+# modification date, which breaks sorting by date in Thunar and other file managers.
 ExecStart=/usr/bin/rclone mount gdrive: %h/GoogleDrive \
   --vfs-cache-mode full \
   --vfs-cache-max-age 8760h \
   --vfs-cache-max-size 50G \
   --vfs-read-ahead 128M \
-  --dir-cache-time 5m \
+  --vfs-fast-fingerprint \
+  --dir-cache-time 72h \
+  --poll-interval 1m \
+  --contimeout 5s \
+  --timeout 15s \
+  --low-level-retries 1 \
+  --retries 2 \
   --rc \
   --rc-addr 127.0.0.1:5572 \
   --rc-no-auth
-ExecStop=/usr/bin/fusermount3 -u %h/GoogleDrive
+ExecStopPost=-/usr/bin/fusermount3 -uz %h/GoogleDrive
 Restart=on-failure
 RestartSec=5
 
