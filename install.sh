@@ -27,7 +27,7 @@ echo "${GREEN}--- Installing Pacman Packages ---${NC}"
 PKGS=(
     # System Core & Drivers
     base-devel xwayland-satellite xdg-desktop-portal-gtk xdg-desktop-portal-gnome
-    xdg-utils polkit-gnome udiskie expac ntfs-3g os-prober flatpak gnome-keyring plymouth
+    xdg-utils xdg-user-dirs polkit-gnome udiskie expac ntfs-3g os-prober flatpak gnome-keyring plymouth
 
     # Niri Environment
     niri waybar fuzzel mako libcanberra sound-theme-freedesktop
